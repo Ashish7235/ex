@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>GreenNest - Indoor Plants Store</title>
+
+  <!-- BOOTSTRAP CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+
+    /* BODY */
+    body {
+      background-color: #f4f8f4;
+      font-family: Arial, sans-serif;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      box-shadow: 0px 2px 10px rgba(0,0,0,0.2);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      height: 90vh;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+      url('https://images.unsplash.com/photo-1483794344563-d27a8d18014e');
+
+      background-size: cover;
+      background-position: center;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: 60px;
+      font-weight: bold;
+    }
+
+    .hero p {
+      font-size: 20px;
+    }
+
+    /* PRODUCT CARDS */
+    .card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: 0.3s;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+      height: 100%;
+    }
+
+    /* CARD HOVER EFFECT */
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    /* PRODUCT IMAGE */
+    .card img {
+      height: 300px;
+      object-fit: cover;
+    }
+
+    /* CUSTOM BUTTON */
+    .btn-custom {
+      background-color: #198754;
+      color: white;
+      border-radius: 30px;
+      padding: 10px 20px;
+    }
+
+    .btn-custom:hover {
+      background-color: #146c43;
+      color: white;
+    }
+
+    /* SECTION TITLE */
+    .section-title {
+      font-weight: bold;
+      margin-bottom: 40px;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #212529;
+      color: white;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+
+    <div class="container">
+
+      <!-- WEBSITE NAME -->
+      <a class="navbar-brand fw-bold" href="#">
+        GreenNest
+      </a>
+
+      <!-- MOBILE MENU BUTTON -->
+      <button class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#menu">
+
+        <span class="navbar-toggler-icon"></span>
+
+      </button>
+
+      <!-- NAVIGATION MENU -->
+      <div class="collapse navbar-collapse" id="menu">
+
+        <ul class="navbar-nav ms-auto">
+
+          <li class="nav-item">
+            <a class="nav-link active" href="#">Home</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#plants">Plants</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">Offers</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">Contact</a>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+
+  <!-- ================= HERO SECTION ================= -->
+
+  <section class="hero">
+
+    <div>
+
+      <h1>Bring Nature Indoors</h1>
+
+      <p>
+        Beautiful artificial indoor plants for your dream home
+      </p>
+
+      <button class="btn btn-lg btn-custom mt-3">
+        Shop Plants
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= PRODUCT SECTION ================= -->
+
+  <div class="container mt-5" id="plants">
+
+    <!-- SECTION TITLE -->
+    <h2 class="text-center section-title">
+      Featured Indoor Plants
+    </h2>
+
+    <div class="row g-4">
+
+      <!-- PRODUCT 1 -->
+      <div class="col-md-3">
+
+        <div class="card">
+
+          <img src="https://www.ikea.com/in/en/images/products/fejka-artificial-potted-plant-orchid-white__0748880_pe745269_s5.jpg?f=xl"
+               class="card-img-top">
+
+          <div class="card-body text-center">
+
+            <h5 class="card-title">
+              White Orchid
+            </h5>
+
+            <p class="card-text">
+              Elegant white orchid perfect for living rooms.
+            </p>
+
+            <h4 class="text-success">
+              ₹499
+            </h4>
+
+            <button class="btn btn-custom">
+              View Details
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- PRODUCT 2 -->
+      <div class="col-md-3">
+
+        <div class="card">
+
+          <img src="https://www.ikea.com/in/en/images/products/fejka-artificial-potted-plant-in-outdoor-tradescantia-zebrina__1184650_pe898007_s5.jpg?f=xl"
+               class="card-img-top">
+
+          <div class="card-body text-center">
+
+            <h5 class="card-title">
+              Tradescantia Zebrina
+            </h5>
+
+            <p class="card-text">
+              Stylish purple-green indoor decorative plant.
+            </p>
+
+            <h4 class="text-success">
+              ₹799
+            </h4>
+
+            <button class="btn btn-custom">
+              View Details
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- PRODUCT 3 -->
+      <div class="col-md-3">
+
+        <div class="card">
+
+          <img src="https://www.ikea.com/in/en/images/products/fejka-artificial-potted-plant-in-outdoor-alocasia__1188004_pe899325_s5.jpg?f=xl"
+               class="card-img-top">
+
+          <div class="card-body text-center">
+
+            <h5 class="card-title">
+              Alocasia Plant
+            </h5>
+
+            <p class="card-text">
+              Large tropical leaves with premium appearance.
+            </p>
+
+            <h4 class="text-success">
+              ₹1190
+            </h4>
+
+            <button class="btn btn-custom">
+              View Details
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- PRODUCT 4 -->
+      <div class="col-md-3">
+
+        <div class="card">
+
+          <img src="https://www.ikea.com/in/en/images/products/fejka-artificial-potted-plant-in-outdoor-hanging-fern__1184652_pe898009_s5.jpg?f=xl"
+               class="card-img-top">
+
+          <div class="card-body text-center">
+
+            <h5 class="card-title">
+              Hanging Fern
+            </h5>
+
+            <p class="card-text">
+              Hanging greenery for modern indoor decoration.
+            </p>
+
+            <h4 class="text-success">
+              ₹999
+            </h4>
+
+            <button class="btn btn-custom">
+              View Details
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ================= EXTRA FEATURES ================= -->
+
+  <div class="container mt-5">
+
+    <div class="row text-center">
+
+      <div class="col-md-4">
+
+        <h2>500+</h2>
+
+        <p>
+          Plant Collections
+        </p>
+
+      </div>
+
+      <div class="col-md-4">
+
+        <h2>10K+</h2>
+
+        <p>
+          Happy Customers
+        </p>
+
+      </div>
+
+      <div class="col-md-4">
+
+        <h2>24/7</h2>
+
+        <p>
+          Customer Support
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer class="text-center">
+
+    <p class="mb-0">
+      © 2026 GreenNest | Indoor Plant Store
+    </p>
+
+  </footer>
+
+
+  <!-- BOOTSTRAP JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

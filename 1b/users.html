@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Users</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f4f0;
+      --surface: #fff;
+      --text: #1a1a1a;
+      --muted: #888;
+      --border: #ddd;
+      --accent: #1a1a1a;
+      --danger: #c0392b;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 40px 24px;
+    }
+
+    .page-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    .label-top {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    h1 { font-size: 22px; font-weight: 500; }
+
+    .back-link {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1px;
+    }
+
+    .back-link:hover { color: var(--text); border-color: var(--text); }
+
+    /* Stats bar */
+    .stats {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .stat span {
+      display: block;
+      font-size: 22px;
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    /* Search */
+    .search-wrap {
+      margin-bottom: 20px;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--surface);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    #searchInput:focus { border-color: var(--accent); }
+
+    /* Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    thead tr {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      text-align: left;
+      padding: 11px 16px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #f0f0f0;
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    tr:hover td { background: #fafafa; }
+
+    /* Avatar initial */
+    .avatar {
+      width: 30px; height: 30px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .name-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 11px;
+      background: #f0f0f0;
+      color: var(--muted);
+    }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: #ccc;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px;
+      line-height: 1;
+      transition: color 0.15s;
+    }
+
+    .del-btn:hover { color: var(--danger); }
+
+    /* Empty state */
+    .empty {
+      text-align: center;
+      padding: 52px 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .empty a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 9px 20px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 7px;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .clear-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-family: 'DM Mono', monospace;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+
+    .clear-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+    @media (max-width: 600px) {
+      .col-phone, .col-gender, .col-date { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrap">
+  <div class="top-bar">
+    <div>
+      <div class="label-top">Directory</div>
+      <h1>Registered Users</h1>
+    </div>
+    <a href="index.html" class="back-link">← Register new</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span id="totalCount">0</span>Total</div>
+    <div class="stat"><span id="todayCount">0</span>Today</div>
+  </div>
+
+  <div class="search-wrap">
+    <input id="searchInput" type="text" placeholder="Search by name or email…" oninput="renderTable()" />
+  </div>
+
+  <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
+    <button class="clear-btn" onclick="clearAll()">Clear all</button>
+  </div>
+
+  <div class="table-wrap" id="tableWrap"></div>
+</div>
+
+<script>
+  function getUsers() {
+    return JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+  }
+
+  function saveUsers(users) {
+    localStorage.setItem('registeredUsers', JSON.stringify(users));
+  }
+
+  function deleteUser(id) {
+    const users = getUsers().filter(u => u.id !== id);
+    saveUsers(users);
+    renderTable();
+  }
+
+  function clearAll() {
+    if (confirm('Delete all registered users?')) {
+      localStorage.removeItem('registeredUsers');
+      renderTable();
+    }
+  }
+
+  function renderTable() {
+    const query  = document.getElementById('searchInput').value.toLowerCase();
+    const users  = getUsers();
+    const wrap   = document.getElementById('tableWrap');
+
+    // Stats
+    const today = new Date().toLocaleDateString();
+    document.getElementById('totalCount').textContent = users.length;
+    document.getElementById('todayCount').textContent =
+      users.filter(u => u.registeredAt && u.registeredAt.startsWith(today)).length;
+
+    // Filter
+    const filtered = users.filter(u =>
+      (u.firstName + ' ' + u.lastName + ' ' + u.email).toLowerCase().includes(query)
+    );
+
+    if (users.length === 0) {
+      wrap.innerHTML = `
+        <div class="empty">
+          No users registered yet.
+          <br/><a href="index.html">Register first user →</a>
+        </div>`;
+      return;
+    }
+
+    if (filtered.length === 0) {
+      wrap.innerHTML = `<div class="empty">No results for "${query}".</div>`;
+      return;
+    }
+
+    const rows = filtered.map(u => {
+      const initials = (u.firstName[0] || '') + (u.lastName[0] || '');
+      return `
+        <tr>
+          <td>
+            <div class="name-cell">
+              <div class="avatar">${initials.toUpperCase()}</div>
+              <span>${u.firstName} ${u.lastName}</span>
+            </div>
+          </td>
+          <td>${u.email}</td>
+          <td class="col-phone">${u.phone || '—'}</td>
+          <td class="col-gender"><span class="badge">${u.gender || '—'}</span></td>
+          <td class="col-date" style="font-family:'DM Mono',monospace;font-size:11px;color:#aaa">${u.registeredAt || '—'}</td>
+          <td><button class="del-btn" onclick="deleteUser(${u.id})" title="Delete">×</button></td>
+        </tr>`;
+    }).join('');
+
+    wrap.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th class="col-phone">Phone</th>
+            <th class="col-gender">Gender</th>
+            <th class="col-date">Registered</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+  }
+
+  renderTable();
+</script>
+
+</body>
+</html>

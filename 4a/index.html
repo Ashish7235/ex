@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Simple Site</title>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+
+  <!-- jQuery Mobile -->
+  <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+  <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial;
+    }
+
+    h2 {
+      color: #2c3e50;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .ui-header {
+      background-color: #e74c3c !important;
+      color: white !important;
+    }
+
+    .ui-content {
+      padding: 20px;
+      font-size: 16px;
+    }
+
+    .box {
+      background: #ffffff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .custom-btn {
+      width: 150px;
+      margin: 10px auto;
+      display: block;
+    }
+
+    .ui-footer {
+      background: #2c3e50 !important;
+      color: white !important;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- HOME PAGE -->
+<div data-role="page" id="home">
+
+  <div data-role="header">
+    <h1>My Website</h1>
+  </div>
+
+  <div data-role="content">
+
+    <div class="box">
+      <h2>Welcome</h2>
+      <p>This is my simple website</p>
+
+      <a href="#products" data-role="button" data-theme="b" class="custom-btn">
+        View Products
+      </a>
+    </div>
+
+  </div>
+
+  <div data-role="footer">
+    <h4>© 2026 My Site</h4>
+  </div>
+
+</div>
+
+
+<!-- PRODUCTS PAGE -->
+<div data-role="page" id="products">
+
+  <div data-role="header">
+    <h1>Products</h1>
+  </div>
+
+  <div data-role="content">
+
+    <div class="box">
+      <ul data-role="listview" data-inset="true">
+        <li>Product 1</li>
+        <li>Product 2</li>
+        <li>Product 3</li>
+      </ul>
+
+      <a href="#home" data-role="button" data-theme="b" class="custom-btn">
+        Back
+      </a>
+    </div>
+
+  </div>
+
+  <div data-role="footer">
+    <h4>Simple Store</h4>
+  </div>
+
+</div>
+
+</body>
+</html>

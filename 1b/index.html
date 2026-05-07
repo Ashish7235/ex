@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f4f0;
+      --surface: #ffffff;
+      --text: #1a1a1a;
+      --muted: #888;
+      --border: #ddd;
+      --accent: #1a1a1a;
+      --success: #2d7a4f;
+      --error: #c0392b;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .label-top {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 500;
+      margin-bottom: 28px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.06em;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    button[type="submit"]:hover { opacity: 0.85; }
+
+    .toast {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      display: none;
+    }
+    .toast.success { background: #eaf4ee; color: var(--success); display: block; }
+    .toast.error   { background: #fdecea; color: var(--error);   display: block; }
+
+    .footer-link {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-link a {
+      color: var(--text);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1px;
+    }
+
+    .footer-link a:hover { border-color: var(--text); }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="label-top">User Registration</div>
+  <h1>Create account</h1>
+
+  <div class="field row">
+    <div>
+      <label for="firstName">First Name</label>
+      <input id="firstName" type="text" placeholder="Jane" />
+    </div>
+    <div>
+      <label for="lastName">Last Name</label>
+      <input id="lastName" type="text" placeholder="Doe" />
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" type="email" placeholder="jane@example.com" />
+  </div>
+
+  <div class="field">
+    <label for="phone">Phone</label>
+    <input id="phone" type="tel" placeholder="+91 98765 43210" />
+  </div>
+
+  <div class="field">
+    <label for="gender">Gender</label>
+    <select id="gender">
+      <option value="">Select</option>
+      <option>Male</option>
+      <option>Female</option>
+      <option>Non-binary</option>
+      <option>Prefer not to say</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="password">Password</label>
+    <input id="password" type="password" placeholder="••••••••" />
+  </div>
+
+  <button type="submit" id="submitBtn" onclick="handleRegister()">Register →</button>
+  <div id="toast" class="toast"></div>
+
+  <div class="footer-link">
+    Already registered? <a href="users.html">View all users</a>
+  </div>
+</div>
+
+<script>
+  // Simulated AJAX POST using XMLHttpRequest (mocked — saves to localStorage)
+  function ajaxPost(url, data, onSuccess, onError) {
+    const xhr = new XMLHttpRequest();
+
+    // Since we have no real server, we simulate async behavior
+    xhr.open('POST', url, true);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+
+    // Mock: intercept before actual send
+    setTimeout(() => {
+      // Simulate server response
+      try {
+        const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+        data.id = Date.now();
+        data.registeredAt = new Date().toLocaleString();
+        users.push(data);
+        localStorage.setItem('registeredUsers', JSON.stringify(users));
+        onSuccess({ status: 201, message: 'User registered successfully.' });
+      } catch (e) {
+        onError({ status: 500, message: 'Failed to save user.' });
+      }
+    }, 600); // simulated network delay
+  }
+
+  function showToast(msg, type) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast ' + type;
+    setTimeout(() => t.className = 'toast', 3000);
+  }
+
+  function getValue(id) {
+    return document.getElementById(id).value.trim();
+  }
+
+  function handleRegister() {
+    const firstName = getValue('firstName');
+    const lastName  = getValue('lastName');
+    const email     = getValue('email');
+    const phone     = getValue('phone');
+    const gender    = getValue('gender');
+    const password  = getValue('password');
+
+    if (!firstName || !lastName || !email || !password) {
+      return showToast('Please fill in all required fields.', 'error');
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return showToast('Enter a valid email address.', 'error');
+    }
+
+    if (password.length < 6) {
+      return showToast('Password must be at least 6 characters.', 'error');
+    }
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Registering…';
+
+    const userData = { firstName, lastName, email, phone, gender };
+
+    ajaxPost('/api/register', userData,
+      (res) => {
+        showToast('✓ Registered successfully!', 'success');
+        ['firstName','lastName','email','phone','gender','password'].forEach(id => {
+          document.getElementById(id).value = '';
+        });
+        btn.disabled = false;
+        btn.textContent = 'Register →';
+        setTimeout(() => window.location.href = 'users.html', 1200);
+      },
+      (err) => {
+        showToast('Something went wrong. Try again.', 'error');
+        btn.disabled = false;
+        btn.textContent = 'Register →';
+      }
+    );
+  }
+</script>
+
+</body>
+</html>
